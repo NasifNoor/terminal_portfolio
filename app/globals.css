@@ -65,6 +65,22 @@ body {
   letter-spacing: 0.5px;
 }
 
+/* Links - Override browser defaults (blue) with green accent */
+a {
+  color: hsl(var(--color-accent));
+  text-decoration: none;
+  transition: color var(--duration-base) var(--easing-smooth),
+              opacity var(--duration-base) var(--easing-smooth);
+}
+
+a:hover {
+  color: hsl(var(--color-accent) / 0.8);
+}
+
+a:active {
+  color: hsl(var(--color-accent) / 0.7);
+}
+
 /* Selection */
 ::selection {
   background-color: hsl(var(--color-accent) / 0.3);

@@ -67,8 +67,12 @@ const COMMANDS: CommandItem[] = [
     description: 'Download resume (PDF)',
     category: 'action',
     action: () => {
-      // Would trigger file download
-      console.log('Download resume');
+      const link = document.createElement('a');
+      link.href = '/M. Nasif Hasan Noor.pdf';
+      link.download = 'M. Nasif Hasan Noor.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     },
   },
 ];
@@ -98,6 +102,9 @@ export default function CommandPalette() {
         case 'projects':
           router.push('/projects');
           break;
+        case 'about':
+          router.push('/about');
+          break;
         default:
           cmd.action();
       }
@@ -111,16 +118,22 @@ export default function CommandPalette() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setCommandPaletteOpen(false);
+        return;
       }
+
       // Arrow keys for selection
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSelectedIdx((i) => (i + 1) % filtered.length);
+        setSelectedIdx((prevIdx) => (prevIdx + 1) % filtered.length);
+        return;
       }
+
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setSelectedIdx((i) => (i - 1 + filtered.length) % filtered.length);
+        setSelectedIdx((prevIdx) => (prevIdx - 1 + filtered.length) % filtered.length);
+        return;
       }
+
       // Enter to execute
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -128,6 +141,7 @@ export default function CommandPalette() {
         if (cmd) {
           executeCommand(cmd);
         }
+        return;
       }
     };
 
@@ -149,7 +163,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-command-palette bg-black/50 backdrop-blur-sm flex items-start justify-center pt-20"
+      className="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm flex items-center justify-center"
       onClick={() => setCommandPaletteOpen(false)}
     >
       <div

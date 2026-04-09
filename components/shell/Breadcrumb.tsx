@@ -14,7 +14,17 @@ export default function Breadcrumb() {
     >
       {breadcrumbs.map((crumb, idx) => {
         const isLast = idx === breadcrumbs.length - 1;
-        const href = idx === 0 ? '/' : `/projects/${crumb.toLowerCase()}`;
+
+        // Generate href based on breadcrumb position
+        let href = '/';
+        if (idx === 1) {
+          if (crumb.toLowerCase() === 'projects') href = '/projects';
+          if (crumb.toLowerCase() === 'about') href = '/about';
+        } else if (idx >= 2) {
+          // Project detail page - use the crumb as slug
+          const projectSlug = crumb.toLowerCase().replace(/\s+/g, '-');
+          href = `/projects/${projectSlug}`;
+        }
 
         return (
           <React.Fragment key={`${crumb}-${idx}`}>
