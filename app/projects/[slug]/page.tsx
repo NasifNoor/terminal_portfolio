@@ -4,7 +4,6 @@ import React, { useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { usePortfolioStore } from '@/lib/store';
 import { getProjectBySlug } from '@/lib/projects';
-import LighthouseCard from '@/components/performance/LighthouseCard';
 
 export default function ProjectDetailPage() {
   const params = useParams();
@@ -25,7 +24,7 @@ export default function ProjectDetailPage() {
           <h1 className="text-2xl font-mono text-term-accent mb-2">
             Project not found
           </h1>
-          <p className="text-term-fg/70">The project you're looking for doesn't exist.</p>
+          <p className="text-term-fg/70">The project you&apos;re looking for doesn&apos;t exist.</p>
         </div>
       </div>
     );

@@ -26,7 +26,7 @@ export default function AboutPage() {
             Frontend Engineer
           </h2>
           <p className="text-term-fg/80 leading-relaxed mb-4">
-            I'm a Frontend Developer with a Master's in Computer Science & Engineering
+            I&apos;m a Frontend Developer with a Master&apos;s in Computer Science & Engineering
             and 4+ years of professional experience building modern, scalable web
             applications using React, Next.js, TypeScript, and Angular.
           </p>
